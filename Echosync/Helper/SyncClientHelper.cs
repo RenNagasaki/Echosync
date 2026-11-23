@@ -42,13 +42,13 @@ public class SyncClientHelper : IDisposable
 
     private WebSocket? _webSocket;
     private string _activeChannel = "";
-    private EKEventId? _currentEvent;
+    private EchoEventId? _currentEvent;
     private string _syncServerThread = "main";
     private System.Threading.Timer? _positionTimer;
 
-    public EKEventId? CurrentEvent
+    public EchoEventId? CurrentEvent
     {
-        get => _currentEvent ?? new EKEventId(0, TextSource.Sync);
+        get => _currentEvent ?? new EchoEventId(0, TextSource.Sync);
         set => _currentEvent = value;
     }
 

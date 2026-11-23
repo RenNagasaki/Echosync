@@ -6,7 +6,7 @@ namespace Echosync.Helper;
 
 public static unsafe class ClickHelper
 {
-    public static void ClickDialogue(nint addon, EKEventId eventId, ILogService log)
+    public static void ClickDialogue(nint addon, EchoEventId eventId, ILogService log)
     {
         log.Debug(nameof(ClickDialogue), "Auto advancing...", eventId);
         var unitBase = (AtkUnitBase*)addon;

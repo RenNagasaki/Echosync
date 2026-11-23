@@ -8,7 +8,9 @@ using Echotools.Logging.DataClasses;
 using Echotools.Logging.Enums;
 using Echotools.Logging.Services;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Echotools.UI.Nodes;
 using KamiToolKit;
+using KamiToolKit.BaseTypes;
 using KamiToolKit.Nodes;
 
 namespace Echosync.Windows.Native;
@@ -53,7 +55,7 @@ public sealed unsafe partial class NativeConfigWindow : NativeAddon
         _log = log;
     }
 
-    protected override void OnSetup(AtkUnitBase* addon)
+    protected override void OnSetup(AtkUnitBase* addon, Span<AtkValue> atkValueSpan)
     {
         try
         {
@@ -84,7 +86,7 @@ public sealed unsafe partial class NativeConfigWindow : NativeAddon
         }
         catch (Exception ex)
         {
-            _log.Error(nameof(OnSetup), $"Failed to setup native config window: {ex}", new EKEventId(0, TextSource.None));
+            _log.Error(nameof(OnSetup), $"Failed to setup native config window: {ex}", new EchoEventId(0, TextSource.None));
         }
     }
 
@@ -97,7 +99,7 @@ public sealed unsafe partial class NativeConfigWindow : NativeAddon
         }
         catch (Exception ex)
         {
-            _log.Error(nameof(OnUpdate), $"Error in native config update: {ex}", new EKEventId(0, TextSource.None));
+            _log.Error(nameof(OnUpdate), $"Error in native config update: {ex}", new EchoEventId(0, TextSource.None));
         }
     }
 
@@ -231,7 +233,7 @@ public sealed unsafe partial class NativeConfigWindow : NativeAddon
         Size = new Vector2(width, 24),
         String = label,
         IsChecked = initial,
-        OnClick = onChange,
+        OnChecked = onChange,
     };
 
     private static TextButtonNode Button(string label, float minWidth, Action onClick)

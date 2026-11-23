@@ -4,6 +4,7 @@ using System.Text;
 using Echosync.DataClasses;
 using Echosync.Helper;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Dalamud.Plugin.Services;
 using KamiToolKit.Controllers;
 using KamiToolKit.Nodes;
 using Lumina.Text.ReadOnly;
@@ -20,16 +21,22 @@ public sealed unsafe class ReadyStateTalkController : IDisposable
 
     public ReadyStateTalkController(
         Configuration configuration,
-        SyncClientHelper syncClient)
+        SyncClientHelper syncClient,
+        IFramework framework)
     {
         _configuration = configuration;
         _syncClient = syncClient;
 
-        _talkController = new AddonController("Talk");
-        _talkController.OnAttach += OnAttach;
-        _talkController.OnUpdate += OnUpdate;
-        _talkController.OnDetach += OnDetach;
-        _talkController.Enable();
+        _talkController = new AddonController
+        {
+            AddonName = "Talk",
+            OnSetup = OnAttach,
+            OnUpdate = OnUpdate,
+            OnFinalize = OnDetach,
+        };
+        // AddonController.Enable() asserts the framework thread (and runs OnSetup right away
+        // if Talk is already open); the plugin ctor runs off it.
+        framework.RunOnFrameworkThread(() => _talkController.Enable());
     }
 
     private void OnAttach(AtkUnitBase* addon)

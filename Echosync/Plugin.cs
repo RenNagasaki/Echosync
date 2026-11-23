@@ -42,7 +42,9 @@ public sealed class Plugin : IDalamudPlugin
         _pluginInterface = pluginInterface;
         _commandManager = commandManager;
 
-        KamiToolKitLibrary.Initialize(pluginInterface, $"Echosync {PluginVersion}");
+        // Blocking is intended: everything built below assumes KamiToolKit is ready, and the
+        // plugin ctor runs off the framework thread (on it, this would deadlock).
+        KamiToolKitLibrary.InitializeAsync(pluginInterface, $"Echosync {PluginVersion}").GetAwaiter().GetResult();
 
         var configuration = pluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         configuration.Initialize(pluginInterface);
@@ -59,7 +61,7 @@ public sealed class Plugin : IDalamudPlugin
 
         // Native UI (active)
         _nativeConfigWindow = new NativeConfigWindow(configuration, _syncClient, logService);
-        _readyStateTalkController = new ReadyStateTalkController(configuration, _syncClient);
+        _readyStateTalkController = new ReadyStateTalkController(configuration, _syncClient, framework);
 
         // Legacy ImGui windows (kept but not wired to draw)
         _readyStateWindow = new ReadyStateWindow(
@@ -86,10 +88,13 @@ public sealed class Plugin : IDalamudPlugin
         _addonTalkHelper.Dispose();
         _syncClient.Dispose();
         _readyStateTalkController.Dispose();
+        _nativeConfigWindow.Dispose();
         _configWindow.Dispose();
         _readyStateWindow.Dispose();
         _commandManager.RemoveHandler(CommandName);
-        KamiToolKitLibrary.Cleanup();
+        // Sync overload on purpose: Dalamud disposes plugins on the framework thread, which
+        // KamiToolKit requires (it refuses and leaks the nodes anywhere else).
+        KamiToolKitLibrary.Dispose();
     }
 
     private void OnCommand(string command, string args) => ToggleConfigUi();

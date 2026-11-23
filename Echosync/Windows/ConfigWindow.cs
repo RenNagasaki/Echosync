@@ -88,7 +88,7 @@ public class ConfigWindow : Window, IDisposable
         }
         catch (Exception ex)
         {
-            _log.Error(nameof(Draw), $"Something went wrong: {ex}", new EKEventId(0, TextSource.None));
+            _log.Error(nameof(Draw), $"Something went wrong: {ex}", new EchoEventId(0, TextSource.None));
         }
     }
 
@@ -240,7 +240,7 @@ public class ConfigWindow : Window, IDisposable
         }
         catch (Exception ex)
         {
-            _log.Error(nameof(DrawLogs), $"Something went wrong: {ex}", new EKEventId(0, TextSource.None));
+            _log.Error(nameof(DrawLogs), $"Something went wrong: {ex}", new EchoEventId(0, TextSource.None));
         }
     }
 

@@ -168,7 +168,7 @@ public unsafe class AddonTalkHelper : IDisposable
         var isControllerButtonClick = eventType == AtkEventType.InputReceived && eventData->InputData.InputId == 1;
         var isDialogueAdvancing =
             (eventType == AtkEventType.MouseClick && ((byte)eventData->MouseData.Modifier & 0b0001_0000) == 0) ||
-            eventArgs.AtkEventType == (byte)AtkEventType.InputReceived;
+            eventType == AtkEventType.InputReceived;
 
         _log.Info(nameof(OnPreReceiveEvent), $"Param: {eventArgs.EventParam} Type: {eventArgs.AtkEventType} B: {eventArgs.AtkEvent}", _syncClient.CurrentEvent!);
 

@@ -78,12 +78,12 @@ public class ReadyStateWindow : Window, IDisposable
         var readyCount = _syncClient.SyncGroup.ReadyCount;
 
         var xPos = (_addonTalkHelper.AddonPos.X + _addonTalkHelper.AddonWidth) - ((offsetX + iconSize.X) * (totalCount + 1));
-        _log.Debug(nameof(Draw), $"{xPos}", new EKEventId(0, TextSource.None));
+        _log.Debug(nameof(Draw), $"{xPos}", new EchoEventId(0, TextSource.None));
 
         for (var i = 1; i <= totalCount; i++)
         {
             var iconPos = new Vector2(xPos * _addonTalkHelper.AddonScale, _addonTalkHelper.AddonPos.Y + 120 * _addonTalkHelper.AddonScale);
-            _log.Debug(nameof(Draw), $"{iconPos}", new EKEventId(0, TextSource.None));
+            _log.Debug(nameof(Draw), $"{iconPos}", new EchoEventId(0, TextSource.None));
             var iconOffset = new Vector2(offsetX * (i - 1), 0) * _addonTalkHelper.AddonScale;
             iconPos += iconOffset;
             if (i <= readyCount)

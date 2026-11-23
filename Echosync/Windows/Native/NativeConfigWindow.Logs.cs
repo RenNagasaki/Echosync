@@ -6,7 +6,9 @@ using Echosync.Localization;
 using Echotools.Logging.DataClasses;
 using Echotools.Logging.Enums;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Echotools.UI.Nodes;
 using KamiToolKit;
+using KamiToolKit.BaseTypes;
 using KamiToolKit.Nodes;
 
 namespace Echosync.Windows.Native;
