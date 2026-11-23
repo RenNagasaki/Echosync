@@ -2,7 +2,7 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
 
   <PropertyGroup>
-    <Version>0.10.0.1</Version>
+    <Version>0.10.0.2</Version>
     <Description>Echosync</Description>
     <PackageProjectUrl>https://github.com/RenNagasaki/Echosync</PackageProjectUrl>
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
