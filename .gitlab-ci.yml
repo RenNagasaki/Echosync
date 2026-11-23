@@ -1,6 +1,7 @@
 # GitLab is the primary remote; GitHub (RenNagasaki/Echosync) is a read-only mirror.
-# Additive push (--all --force + --tags) on every push to the default branch or a tag.
-# Never `git push --mirror`: it deletes GitHub-only tags and breaks the Releases attached to them.
+# Snapshot mirror (2026-11-23): GitHub only sees the CURRENT tree of the default branch as one
+# parentless commit, no development history. Older branches/tags on GitHub keep the old history
+# reachable; removing them is a manual step. Never `git push --mirror` (deletes GitHub-only tags).
 # GITHUB_USER / GITHUB_PAT are group-level CI variables. The GitHub path is hardcoded on purpose:
 # GITHUB_USER is the PAT owner, not necessarily the repo owner.
 
@@ -20,6 +21,8 @@ privacy-gate:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
+  variables:
+    PRIVACY_SCAN_MODE: tree   # Snapshot-Mirror: nur der gespiegelte Baum zaehlt
 
 mirror-to-github:
   stage: mirror
@@ -27,9 +30,18 @@ mirror-to-github:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
+  variables:
+    # The snapshot commit reuses the checked-out tree; submodules stay gitlinks in the index.
+    GIT_SUBMODULE_STRATEGY: none
   script:
-    - git clone --mirror "$CI_REPOSITORY_URL" repo.git
-    - cd repo.git
+    - git config --global user.email "ci@example.org"
+    - git config --global user.name "Echosync CI"
+    # --orphan keeps the index: committing right away reproduces this pipeline's tree, no parent.
+    - git checkout --orphan snapshot
+    - git commit -q -m "Echosync ${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}"
+    # Hardcoded GitHub path: ${GITHUB_USER} is the PAT owner, not necessarily the repo owner.
     - git remote add github "https://${GITHUB_USER}:${GITHUB_PAT}@github.com/RenNagasaki/Echosync.git"
-    - git push github --all --force
-    - git push github --tags
+    # Force is inherent to the design: each snapshot is unrelated to the last.
+    - if [ -n "$CI_COMMIT_BRANCH" ]; then git push github "snapshot:$CI_DEFAULT_BRANCH" --force; fi
+    # Tag pipelines repoint the tag at the snapshot; non-force, an existing GitHub tag is never overwritten.
+    - if [ -n "$CI_COMMIT_TAG" ]; then git tag -f "$CI_COMMIT_TAG" && git push github "refs/tags/$CI_COMMIT_TAG"; fi
