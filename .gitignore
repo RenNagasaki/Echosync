@@ -1,0 +1,8 @@
+.vs/
+.idea/
+obj/
+bin/
+*.user
+
+# Machine-local verify command (see CLAUDE.md › Build)
+.claude/verify.js
