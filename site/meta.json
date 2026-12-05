@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "type": "plugin",
+  "slug": "echosync",
+  "name": "Echosync",
+  "platforms": ["FFXIV"],
+  "license": "AGPL-3.0-or-later",
+  "links": {
+    "source": "https://github.com/RenNagasaki/Echosync",
+    "issues": "https://github.com/RenNagasaki/Echosync/issues"
+  },
+  "internalName": "Echosync",
+  "icon": "icon.png"
+}
