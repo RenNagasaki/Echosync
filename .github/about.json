@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "RenNagasaki/Echosync",
+  "description": "FFXIV Dalamud plugin that syncs dialogue progression between players: a dialogue only advances once everyone in the group has clicked.",
+  "topics": [
+    "ffxiv",
+    "final-fantasy-xiv",
+    "dalamud",
+    "dalamud-plugin",
+    "multiplayer",
+    "csharp"
+  ]
+}
