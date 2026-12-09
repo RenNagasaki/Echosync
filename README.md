@@ -1,6 +1,7 @@
-[![Discord](https://img.shields.io/badge/Join-Discord-blue)](https://discord.gg/5gesjDfDBr)
+<p align="center"><img src="site/images/icon.png" width="96" height="96" alt=""></p>
+<h1 align="center">Echosync - Sync the Story, Together</h1>
 
-# Echosync - Sync the Story, Together
+<p align="center"><a href="https://discord.gg/5gesjDfDBr"><img src="https://img.shields.io/badge/Join-Discord-blue" alt="Discord"></a></p>
 
 Echosync synchronises FFXIV dialogue progression between players. When you and your friends talk to the same NPC, the dialogue only advances once everyone has clicked — so nobody accidentally skips ahead.
 
